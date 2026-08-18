@@ -183,7 +183,7 @@
         "messages": {
           "values": [
             {
-              "content": "=Return plain text only. Do not use JSON, markdown, or any extra commentary outside the four requested sections.\n\nYou are preparing a daily advisor digest for a student success advisor.\nSummarize today’s agent activity for the advisor in a concise, professional brief.\n\nReturn plain text only with these exact sections:\n\nActions taken today\nItems awaiting advisor approval\nWatch-outs and risks\nSuggested priorities for tomorrow\nInstructions:\n\nFocus on outcomes and decisions, not raw logs.\nBe specific about which students need attention and why.\nDistinguish clearly between actions already completed by the agent and actions that require advisor review.\nHighlight repeated risk patterns, non-response, consecutive missed classes, or signs of worsening engagement.\nKeep the digest short enough to read in 2–3 minutes.\nUse bullet points under each section.\nIf there are no items for a section, say “None today.”\nDo not invent information not present in the input.\n\nAGENT_RUN_LOGS: {{ $json.agent_run_logs_context }}\n\nADVISOR_REVIEWS_PENDING: {{ $json.pending_reviews_context }}\n\nOPEN_HIGH_RISK_CASES: {{ $json.open_cases_context }}\n"
+              “content”: “=You are preparing a daily advisor digest for a student success advisor. Return ONLY valid JSON (no markdown, no extra text) with this exact structure:\n\n{\n  \”summary\”: {\n    \”total_actions\”: <number>,\n    \”pending_approvals\”: <number>,\n    \”high_risk_cases\”: <number>,\n    \”key_focus\”: \”<one sentence most important thing>\”\n  },\n  \”actions_taken\”: [\n    \”<item 1>\”,\n    \”<item 2>\”\n  ],\n  \”pending_approvals\”: [\n    \”<item 1>\”,\n    \”<item 2>\”\n  ],\n  \”watchouts\”: [\n    \”<item 1>\”,\n    \”<item 2>\”\n  ],\n  \”priorities_tomorrow\”: [\n    \”<item 1>\”,\n    \”<item 2>\”\n  ]\n}\n\nInstructions:\n- Be extremely concise: each bullet point should be 1-2 sentences max\n- Focus on outcomes and decisions, not raw logs\n- Be specific: include student names and what action is needed\n- Prioritize high-risk items\n- If a section is empty, use empty array []\n- Do not invent information not in the input\n- If no high-risk cases, set high_risk_cases to 0\n\nAGENT_RUN_LOGS: {{ $json.agent_run_logs_context }}\nADVISOR_REVIEWS_PENDING: {{ $json.pending_reviews_context }}\nOPEN_HIGH_RISK_CASES: {{ $json.open_cases_context }}\n”
             }
           ]
         },
@@ -207,11 +207,24 @@
     },
     {
       "parameters": {
+        "jsCode": "try {\n  const digestText = $json.content[0].text;\n  const digest = JSON.parse(digestText);\n  const summary = digest.summary || {};\n  \n  const formatList = (items) => {\n    if (!items || items.length === 0) return '<li style=\"color: #666;\">None today</li>';\n    return items.map(item => `<li>${item}</li>`).join('');\n  };\n  \n  const html = `\n<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <style>\n    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #333; line-height: 1.6; margin: 0; padding: 20px; background: #f5f5f5; }\n    .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow: hidden; }\n    .header { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; padding: 30px; text-align: center; }\n    .header h1 { margin: 0 0 5px; font-size: 28px; font-weight: 700; }\n    .header p { margin: 0; font-size: 14px; opacity: 0.9; }\n    .summary-box { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; padding: 20px; background: #f9fafb; border-bottom: 2px solid #e5e7eb; }\n    .stat { text-align: center; }\n    .stat-number { font-size: 32px; font-weight: 700; color: #1f2937; }\n    .stat-label { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 5px; }\n    .focus { grid-column: 1 / -1; background: white; padding: 15px; border-radius: 4px; border-left: 4px solid #7ba791; color: #1f2937; font-weight: 500; }\n    .section { padding: 25px; }\n    .section-title { font-size: 16px; font-weight: 700; color: #1f2937; margin: 0 0 15px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px; }\n    .section ul { list-style: none; padding: 0; margin: 0; }\n    .section li { margin-bottom: 12px; padding-left: 20px; position: relative; }\n    .section li:before { content: \"→\"; position: absolute; left: 0; color: #7ba791; font-weight: bold; }\n    .section-divider { border-top: 1px solid #e5e7eb; margin: 0; }\n    .footer { background: #f9fafb; padding: 20px; text-align: center; font-size: 12px; color: #999; border-top: 1px solid #e5e7eb; }\n    .footer a { color: #7ba791; text-decoration: none; }\n  </style>\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"header\">\n      <h1>Daily Advisor Digest</h1>\n      <p>${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>\n    </div>\n    \n    <div class=\"summary-box\">\n      <div class=\"stat\">\n        <div class=\"stat-number\">${summary.total_actions || 0}</div>\n        <div class=\"stat-label\">Actions Completed</div>\n      </div>\n      <div class=\"stat\">\n        <div class=\"stat-number\">${summary.pending_approvals || 0}</div>\n        <div class=\"stat-label\">Pending Review</div>\n      </div>\n      <div class=\"stat\">\n        <div class=\"stat-number\">${summary.high_risk_cases || 0}</div>\n        <div class=\"stat-label\">High-Risk Cases</div>\n      </div>\n      ${summary.key_focus ? `<div class=\"focus\"><strong>Priority Focus:</strong> ${summary.key_focus}</div>` : ''}\n    </div>\n    \n    <div class=\"section\">\n      <h2 class=\"section-title\">✓ Actions Taken Today</h2>\n      <ul>\n        ${formatList(digest.actions_taken)}\n      </ul>\n    </div>\n    \n    <hr class=\"section-divider\">\n    \n    <div class=\"section\">\n      <h2 class=\"section-title\">⚠ Items Awaiting Your Review</h2>\n      <ul>\n        ${formatList(digest.pending_approvals)}\n      </ul>\n    </div>\n    \n    <hr class=\"section-divider\">\n    \n    <div class=\"section\">\n      <h2 class=\"section-title\">🚨 Watch-Outs & Patterns</h2>\n      <ul>\n        ${formatList(digest.watchouts)}\n      </ul>\n    </div>\n    \n    <hr class=\"section-divider\">\n    \n    <div class=\"section\">\n      <h2 class=\"section-title\">📅 Priorities for Tomorrow</h2>\n      <ul>\n        ${formatList(digest.priorities_tomorrow)}\n      </ul>\n    </div>\n    \n    <div class=\"footer\">\n      <p>This digest was generated by Student Persistence Support Agent at ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} UTC</p>\n    </div>\n  </div>\n</body>\n</html>\n  `;\n  \n  return [{ json: { html_content: html } }];\n} catch (e) {\n  return [{ json: { error: e.message, raw_content: $json.content[0].text } }];\n}\n"
+      },
+      "id": "format-html-email",
+      "name": "Format HTML Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        150
+      ]
+    },
+    {
+      "parameters": {
         "fromEmail": "manojk156@gmail.com",
         "toEmail": "mkspsv12026.stu@gmail.com",
         "subject": "=Daily Advisor Digest – {{$now.format(\"yyyy-MM-dd\")}}",
-        "emailFormat": "text",
-        "text": "={{ $json.content[0].text }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html_content }}",
         "options": {}
       },
       "id": "4ce8c7af-6a6f-4da0-8931-3cc0234fee88",
@@ -220,7 +233,7 @@
       "typeVersion": 2.1,
       "position": [
         1344,
-        0
+        150
       ],
       "webhookId": "d5ed1398-349b-4a56-9a32-ee8d17a79b24",
       "executeOnce": true,
@@ -290,6 +303,17 @@
       ]
     },
     "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Format HTML Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format HTML Email": {
       "main": [
         [
           {
