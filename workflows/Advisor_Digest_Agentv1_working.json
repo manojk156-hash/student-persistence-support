@@ -138,24 +138,79 @@
     },
     {
       "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblZQaghX6FinSHlt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblZQaghX6FinSHlt"
+        },
+        "returnAll": true,
+        "options": {
+          "fields": [
+            "id",
+            "student_id",
+            "first_name",
+            "last_name"
+          ]
+        }
+      },
+      "id": "resolve-students-lookup",
+      "name": "Fetch Students for ID Resolution",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        -200
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Create lookup maps for record ID resolution\nconst studentLookup = {};\nconst allStudents = $('Fetch Students for ID Resolution').all();\nallStudents.forEach(item => {\n  const studentId = item.json.id;\n  const name = `${item.json.fields.first_name || ''} ${item.json.fields.last_name || ''}`.trim();\n  studentLookup[studentId] = name;\n});\n\n// Function to resolve record IDs in a field\nfunction resolveRecordIds(value, lookup) {\n  if (!value) return value;\n  if (Array.isArray(value)) {\n    return value.map(id => lookup[id] || id).join(', ');\n  }\n  return lookup[value] || value;\n}\n\n// Process Agent_Run_Logs\nconst logs = $items('Agent_Run_Logs').map(i => {\n  const fields = i.json.fields || i.json;\n  return {\n    ...fields,\n    student_name: resolveRecordIds(fields.student_id, studentLookup),\n    student_id_original: fields.student_id\n  };\n});\n\n// Process Advisor_Reviews\nconst reviews = $items('Advisor_Reviews').map(i => {\n  const fields = i.json.fields || i.json;\n  return {\n    ...fields,\n    student_name: resolveRecordIds(fields.student_id, studentLookup),\n    student_id_original: fields.student_id\n  };\n});\n\n// Process Cases\nconst cases = $items('Cases').map(i => {\n  const fields = i.json.fields || i.json;\n  return {\n    student_id: resolveRecordIds(fields.student_id, studentLookup),\n    student_id_original: fields.student_id,\n    current_risk_level: fields.current_risk_level,\n    escalation_reason: fields.escalation_reason,\n    latest_recommended_action: fields.latest_recommended_action,\n    next_review_date: fields.next_review_date\n  };\n});\n\nreturn [{\n  json: {\n    logs_resolved: logs,\n    reviews_resolved: reviews,\n    cases_resolved: cases\n  }\n}];"
+      },
+      "id": "resolve-recids-code",
+      "name": "Resolve Record IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        0
+      ]
+    },
+    {
+      "parameters": {
         "assignments": {
           "assignments": [
             {
               "id": "040511ad-6c9b-4480-a8ca-4be1cf9c1aa0",
               "name": "agent_run_logs_context",
-              "value": "={{ JSON.stringify($items(\"Agent_Run_Logs\").map(i => i.json.fields || i.json)) }}",
+              "value": "={{ JSON.stringify($json.logs_resolved) }}",
               "type": "string"
             },
             {
               "id": "eea19fbb-799b-4af0-b803-8fcb2e2aecec",
               "name": "pending_reviews_context",
-              "value": "={{ JSON.stringify($items(\"Advisor_Reviews\").map(i => i.json.fields || i.json)) }}",
+              "value": "={{ JSON.stringify($json.reviews_resolved) }}",
               "type": "string"
             },
             {
               "id": "8731fd28-1a14-465c-b55a-75d23d2badd8",
               "name": "open_cases_context",
-              "value": "={{ JSON.stringify($items(\"Cases\").map(i => ({ student_id: i.json.fields.student_id, current_risk_level: i.json.fields.current_risk_level, escalation_reason: i.json.fields.escalation_reason, latest_recommended_action: i.json.fields.latest_recommended_action, next_review_date: i.json.fields.next_review_date }))) }}",
+              "value": "={{ JSON.stringify($json.cases_resolved) }}",
               "type": "string"
             }
           ]
@@ -167,7 +222,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        896,
+        1248,
         0
       ],
       "executeOnce": true
@@ -268,6 +323,28 @@
       ]
     },
     "Cases": {
+      "main": [
+        [
+          {
+            "node": "Fetch Students for ID Resolution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Students for ID Resolution": {
+      "main": [
+        [
+          {
+            "node": "Resolve Record IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Record IDs": {
       "main": [
         [
           {
