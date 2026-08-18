@@ -1,0 +1,331 @@
+{
+  "name": "Advisor_Digest_Agentv1_working",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "84f521cb-55c1-4ac6-9971-fdb0fbd8a916",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblsCJy7TisbBlN6B",
+          "mode": "list",
+          "cachedResultName": "Agent_Run_Logs",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblsCJy7TisbBlN6B"
+        },
+        "filterByFormula": "AND({advisor_id}='ADV-001', IS_AFTER(SET_TIMEZONE({run_datetime}, 'UTC'), DATEADD(SET_TIMEZONE(NOW(), 'UTC'), -48, 'hours')), IS_BEFORE(SET_TIMEZONE({run_datetime}, 'UTC'), SET_TIMEZONE(NOW(), 'UTC'))) ",
+        "returnAll": false,
+        "limit": 10,
+        "options": {}
+      },
+      "id": "e692f084-1512-4c3c-86d8-35fa41cd089d",
+      "name": "Agent_Run_Logs",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbler0UcdAVrPo05Q",
+          "mode": "list",
+          "cachedResultName": "Advisor_Reviews",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tbler0UcdAVrPo05Q"
+        },
+        "filterByFormula": "AND({advisor_id}='ADV-001', {review_status}='Pending')",
+        "returnAll": false,
+        "limit": 10,
+        "options": {}
+      },
+      "id": "7b7d8bec-1de6-47ba-98cb-e27e8bf4aee6",
+      "name": "Advisor_Reviews",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbleQlYZarvMW616a",
+          "mode": "list",
+          "cachedResultName": "Cases",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tbleQlYZarvMW616a"
+        },
+        "filterByFormula": "AND({advisor_id}='ADV-001', {case_status}='Escalated', {current_risk_level}='High', NOT({case_status}='Closed'), NOT(TRIM({outcome_status})='Closed'))",
+        "returnAll": false,
+        "limit": 5,
+        "options": {},
+        "sort": {
+          "property": [
+            {
+              "field": "current_risk_level"
+            }
+          ]
+        }
+      },
+      "id": "99ebdcc3-ed51-4809-9c16-585c92bf3596",
+      "name": "Cases",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "040511ad-6c9b-4480-a8ca-4be1cf9c1aa0",
+              "name": "agent_run_logs_context",
+              "value": "={{ JSON.stringify($items(\"Agent_Run_Logs\").map(i => i.json.fields || i.json)) }}",
+              "type": "string"
+            },
+            {
+              "id": "eea19fbb-799b-4af0-b803-8fcb2e2aecec",
+              "name": "pending_reviews_context",
+              "value": "={{ JSON.stringify($items(\"Advisor_Reviews\").map(i => i.json.fields || i.json)) }}",
+              "type": "string"
+            },
+            {
+              "id": "8731fd28-1a14-465c-b55a-75d23d2badd8",
+              "name": "open_cases_context",
+              "value": "={{ JSON.stringify($items(\"Cases\").map(i => ({ student_id: i.json.fields.student_id, current_risk_level: i.json.fields.current_risk_level, escalation_reason: i.json.fields.escalation_reason, latest_recommended_action: i.json.fields.latest_recommended_action, next_review_date: i.json.fields.next_review_date }))) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0acb6f67-45ea-497d-b4a8-3cd44162c374",
+      "name": "Set Context Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        0
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "claude-haiku-4-5-20251001"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Return plain text only. Do not use JSON, markdown, or any extra commentary outside the four requested sections.\n\nYou are preparing a daily advisor digest for a student success advisor.\nSummarize today’s agent activity for the advisor in a concise, professional brief.\n\nReturn plain text only with these exact sections:\n\nActions taken today\nItems awaiting advisor approval\nWatch-outs and risks\nSuggested priorities for tomorrow\nInstructions:\n\nFocus on outcomes and decisions, not raw logs.\nBe specific about which students need attention and why.\nDistinguish clearly between actions already completed by the agent and actions that require advisor review.\nHighlight repeated risk patterns, non-response, consecutive missed classes, or signs of worsening engagement.\nKeep the digest short enough to read in 2–3 minutes.\nUse bullet points under each section.\nIf there are no items for a section, say “None today.”\nDo not invent information not present in the input.\n\nAGENT_RUN_LOGS: {{ $json.agent_run_logs_context }}\n\nADVISOR_REVIEWS_PENDING: {{ $json.pending_reviews_context }}\n\nOPEN_HIGH_RISK_CASES: {{ $json.open_cases_context }}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "710374d7-e12d-4a67-962a-a5753abab9b4",
+      "name": "Message a model",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        0
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "anthropicApi": {
+          "id": "TulczQNX8zDFhwen",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "manojk156@gmail.com",
+        "toEmail": "mkspsv12026.stu@gmail.com",
+        "subject": "=Daily Advisor Digest – {{$now.format(\"yyyy-MM-dd\")}}",
+        "emailFormat": "text",
+        "text": "={{ $json.content[0].text }}",
+        "options": {}
+      },
+      "id": "4ce8c7af-6a6f-4da0-8931-3cc0234fee88",
+      "name": "Send an Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1344,
+        0
+      ],
+      "webhookId": "d5ed1398-349b-4a56-9a32-ee8d17a79b24",
+      "executeOnce": true,
+      "credentials": {
+        "smtp": {
+          "id": "k5W7qwhfk1pudfIW",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Agent_Run_Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent_Run_Logs": {
+      "main": [
+        [
+          {
+            "node": "Advisor_Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Advisor_Reviews": {
+      "main": [
+        [
+          {
+            "node": "Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cases": {
+      "main": [
+        [
+          {
+            "node": "Set Context Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Context Fields": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "bc382804-ac17-494f-828a-3cc39d6aa7eb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "aa08267f5bf0582803768a981d703cf138eb898f1e83cfa093f12b8865038621"
+  },
+  "nodeGroups": [],
+  "id": "Mujv2lqbfqHcZF3x",
+  "tags": [
+    {
+      "updatedAt": "2026-08-18T04:48:15.244Z",
+      "createdAt": "2026-08-18T04:48:15.244Z",
+      "id": "664jyI4WFPzbhcmS",
+      "name": "Agent 2"
+    },
+    {
+      "updatedAt": "2026-08-18T04:48:24.024Z",
+      "createdAt": "2026-08-18T04:48:24.024Z",
+      "id": "QsP0ZGYyQEHTBoxC",
+      "name": "Advisor"
+    }
+  ]
+}

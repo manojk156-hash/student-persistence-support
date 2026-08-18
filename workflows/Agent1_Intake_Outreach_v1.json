@@ -1,0 +1,1599 @@
+{
+  "updatedAt": "2026-08-18T02:35:29.891Z",
+  "createdAt": "2026-08-16T23:01:32.778Z",
+  "id": "Kec9oDSImJrj0LFI",
+  "name": "Agent1_Intake_Outreach_v1",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1bf2e7df-84e5-42af-a637-5f12842d77eb",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbljk6yUqe1zM32C0",
+          "mode": "list",
+          "cachedResultName": "Signal_Events",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tbljk6yUqe1zM32C0"
+        },
+        "filterByFormula": "AND({processing_status}='New')",
+        "returnAll": false,
+        "limit": 3,
+        "options": {
+          "fields": [
+            "signal_id",
+            "student_id",
+            "case_id",
+            " signal_type",
+            "signal_date",
+            "severity",
+            "signal_details",
+            "requires_human_review",
+            "created_at",
+            "processing_status"
+          ]
+        }
+      },
+      "id": "ffdb2ba5-cef9-4be8-ab2d-41e5c5706e2b",
+      "name": "Signal-Events",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        224
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d11eed0f-55f8-4086-9290-b93d9d840d79",
+              "name": "=signal_record_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "5ba03dba-4fee-4eb4-b665-28d1d7485d6e",
+              "name": "=student_record_id",
+              "value": "={{$json.fields.student_id[0]}}",
+              "type": "string"
+            },
+            {
+              "id": "b585f628-ef0a-4a81-9d41-0740aff2bcca",
+              "name": "case_record_id",
+              "value": "={{$json.fields.case_id[0]}}",
+              "type": "string"
+            },
+            {
+              "id": "c8790067-903c-4da0-9a6c-7bf86fdcbb40",
+              "name": "signal_business_id",
+              "value": "={{$json.fields.signal_id}}",
+              "type": "string"
+            },
+            {
+              "id": "e016ca9d-9c62-4dc4-b496-399114c56d7d",
+              "name": "signal_type",
+              "value": "={{$json.fields[\" signal_type\"] || $json.fields.signal_type}}",
+              "type": "string"
+            },
+            {
+              "id": "9de712e9-e80c-4d2e-a81b-f41d12e7f33e",
+              "name": "severity",
+              "value": "={{$json.fields.severity}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "4bf5ac46-9f5e-40b3-80dd-5ddd042598b4",
+      "name": "Set Signal Event Ids",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblZQaghX6FinSHlt",
+          "mode": "list",
+          "cachedResultName": "Students",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblZQaghX6FinSHlt"
+        },
+        "id": "={{$json.student_record_id}}",
+        "options": {}
+      },
+      "id": "7c598b1c-e789-47a3-9d7a-801956892d9f",
+      "name": "Students",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        224
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e2ef6a87-3c34-4f9f-ae6b-67b072ea3e63",
+              "name": "student_context",
+              "value": "={{ JSON.stringify($json) }}",
+              "type": "string"
+            },
+            {
+              "id": "9149f7be-6313-42c4-9427-f8a73b2a5996",
+              "name": "student_business_id",
+              "value": "={{$json.fields[\"﻿student_id\"] || $json.fields.student_id}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9ef3254f-dca9-4837-9815-bc10e9b68e58",
+      "name": "Set Student Ids",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblpAUqcQRhrtrpiz",
+          "mode": "list",
+          "cachedResultName": "Student_Behavior_State",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblpAUqcQRhrtrpiz"
+        },
+        "filterByFormula": "={student_id}= '{{ $json.student_business_id }}'",
+        "returnAll": false,
+        "options": {}
+      },
+      "id": "dae8c873-f772-47c6-84eb-70177357e52f",
+      "name": "Search-Behavior-State",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1344,
+        112
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "6ffe00a0-fb83-42e9-bc07-27e49aa18ea5",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3b9ff742-305a-4abf-b91a-bca116062502",
+      "name": "If-Present",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1568,
+        112
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a894f97a-422b-40cd-a1aa-9ebf0d912af6",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2240,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblpAUqcQRhrtrpiz",
+          "mode": "list",
+          "cachedResultName": "Student_Behavior_State",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblpAUqcQRhrtrpiz"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "student_id": "={{ $('Signal-Events').item.json.fields.student_id }}",
+            "advisor_id": "={{ ($('Students').item.json.fields.advisor_id || \"\").trim() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "behavior_state_id",
+              "displayName": "behavior_state_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "student_id",
+              "displayName": "student_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "advisor_id",
+              "displayName": "advisor_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "fb3d4ba9-19ca-4f67-b5db-3c7b35995a54",
+      "name": "Create Student Behavior State record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        208
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "e989505f-f84b-46cc-b26b-61f2e05e0f1c",
+      "name": "Loop Over Signals",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblbU9CtTmx5yKHbr",
+          "mode": "list",
+          "cachedResultName": "Resources",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblbU9CtTmx5yKHbr"
+        },
+        "filterByFormula": "=AND({active_status}='Active',{use_when_signal}='{{$('Signal-Events').item.json.fields[' signal_type']}}')",
+        "returnAll": false,
+        "options": {}
+      },
+      "id": "c91dadcd-5419-4709-b535-f122eea17d82",
+      "name": "Resources",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        2688,
+        112
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=SIGNAL:\n{{ JSON.stringify($(\"Signal-Events\").item.json.fields) }}\n\nSTUDENT:\n{{ JSON.stringify($(\"Students\").item.json.fields) }}\n\nBEHAVIOR_STATE:\n{{ JSON.stringify($(\"Merge\").item.json.fields) }}\n\nRESOURCES:\n{{ JSON.stringify($items(\"Resources\").map(i => ({ resource_title: i.json.fields.resource_title, resource_text: i.json.fields.resource_text, action_prompt: i.json.fields.action_prompt, resource_relevance_auto: i.json.fields.resource_relevance_auto }))) }}",
+        "options": {
+          "systemMessage": "You are Agent 1 for a learner-persistence support workflow.\nYour job is to review a new student risk signal, use the student context and current behavior state, and decide the best supportive outreach.\nWork within these bounds: low-risk cases may proceed with outreach; if the case appears high-risk, ambiguous, or requires human review, recommend approval.\nReturn valid JSON only with exactly these keys: goal, risk_level, support_hypothesis, outreach_strategy, message_text, approval_recommended, rationale.\n\nInstructions:\n\nInfer the likely support need from the signal plus context.\nUse resource_relevance_auto to judge whether a resource fits the student’s situation.\nInclude at most one or two relevant resources naturally in the outreach if helpful.\nWrite a short, empathetic, personalized outreach message.\nMake the message supportive, non-punitive, and practical.\nIf the situation looks high-risk, ambiguous, or sensitive, set approval_recommended to true.\nKeep risk_level to one of: Low, Medium, High.\nKeep outreach_strategy short and concrete.\nKeep rationale brief but clear.\nReturn JSON only, with no markdown and no extra text."
+        }
+      },
+      "id": "738ea921-dbe7-4c51-91e6-a028832c1e62",
+      "name": "AI Agent 1 Outreach",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2912,
+        112
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "id": "f4707159-df37-444f-bfa3-8828ff88384e",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        2992,
+        336
+      ],
+      "credentials": {
+        "anthropicApi": {
+          "id": "TulczQNX8zDFhwen",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const item of $input.all()) { const text = item.json.text || item.json.output || item.json.response || JSON.stringify(item.json); const match = text.match(/\\{[\\s\\S]*\\}/); item.json = match ? JSON.parse(match[0]) : { parse_error: true, raw_output: text }; } return $input.all();\n"
+      },
+      "id": "9132298e-0c87-4215-8754-db9c302ef3e1",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3264,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d9a9e77d-57d6-4c22-b0f3-4c60faccc7fc",
+              "leftValue": "={{ $json.approval_recommended }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "72b31ed5-d171-421c-93af-ab2e0cd50840",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3488,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbler0UcdAVrPo05Q",
+          "mode": "list",
+          "cachedResultName": "Advisor_Reviews",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tbler0UcdAVrPo05Q"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message_review_required": true,
+            "case_id": "={{ $('Signal-Events').item.json.fields.case_id }}",
+            "student_id": "={{ $('Signal-Events').item.json.fields.student_id }}",
+            "advisor_id": "={{ ($('Students').item.json.fields.advisor_id || \"\").trim() }}",
+            "review_trigger": "High Risk Signal",
+            "review_reason": "={{ $json.rationale }}",
+            "review_requested_datetime": "2026-08-16T22:05:39",
+            "approval_decision": "Pending",
+            "approved_action": "={{ $json.outreach_strategy }}",
+            "advisor_notes": "Claude recommends approval before outreach",
+            "review_status": "Pending",
+            "message_review_outcome": "Not Applicable"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "review_id",
+              "displayName": "review_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "case_id",
+              "displayName": "case_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "student_id",
+              "displayName": "student_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "advisor_id",
+              "displayName": "advisor_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "review_trigger",
+              "displayName": "review_trigger",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Consecutive Missed Classes",
+                  "value": "Consecutive Missed Classes"
+                },
+                {
+                  "name": "High Risk Signal",
+                  "value": "High Risk Signal"
+                },
+                {
+                  "name": "Ambiguous Response",
+                  "value": "Ambiguous Response"
+                },
+                {
+                  "name": "No Improvement",
+                  "value": "No Improvement"
+                },
+                {
+                  "name": "Policy Sensitive",
+                  "value": "Policy Sensitive"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "712f3a0c-a172-4f82-b520-261449c882ab",
+      "name": "Create Advisor Review Record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        3712,
+        16
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "effc561c-f0a9-4945-9b5e-391f9b77b785",
+              "name": "action_taken",
+              "value": "Created Advisor Review",
+              "type": "string"
+            },
+            {
+              "id": "ff1173e7-92f9-47da-9ed7-1b26fad057d3",
+              "name": "approval_status",
+              "value": "Pending",
+              "type": "string"
+            },
+            {
+              "id": "bf157f11-b9b2-45bc-9dd2-c5d2dc339743",
+              "name": "target_record_type",
+              "value": "Advisor_Review",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "7247ddaa-e62c-4366-a51c-e8467a1aa9b9",
+      "name": "Set Advisor Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3936,
+        16
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9ef5edbd-569e-4464-995e-033f8647d951",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        4160,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblLK7nYIcxxuzpk6",
+          "mode": "list",
+          "cachedResultName": "Outreach_Interactions",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblLK7nYIcxxuzpk6"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "approval_required": false,
+            "student_response_received": false,
+            "escalation_triggered": false,
+            "case_id": "={{ $('Signal-Events').item.json.fields.case_id }}",
+            "student_id": "={{ $('Signal-Events').item.json.fields.student_id }}",
+            "advisor_id": "={{ ($('Students').item.json.fields.advisor_id || \"\").trim() }}",
+            "sent_by_type": "Agent",
+            "outreach_type": "Initial Outreach",
+            "channel": "={{ ($('Students').item.json.fields.preferred_channel || \"\").trim() }}",
+            "message_purpose": "={{ ($('Signal-Events').item.json.fields[' signal_type'] || \"\").trim() }}",
+            "message_text": "={{ $('Code in JavaScript').item.json.message_text }}",
+            "send_datetime": "2026-08-16T22:20:08",
+            "approval_status": "Not Needed",
+            "response_category": "No Response",
+            "sentiment_tag": "Negative",
+            "improvement_signal": "Unknown"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "outreach_id",
+              "displayName": "outreach_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "case_id",
+              "displayName": "case_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "student_id",
+              "displayName": "student_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "f8c09f37-c1e6-4ec6-a2eb-ff55246a649e",
+      "name": "Create Outreach Record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        3712,
+        208
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "12371632-4a0f-4dd3-bba0-94c5b3288d16",
+              "name": "action_taken",
+              "value": "Created Simulated Outreach",
+              "type": "string"
+            },
+            {
+              "id": "bedcb66c-03a8-420f-b8fc-b9152c5ecb4c",
+              "name": "approval_status",
+              "value": "Not Needed",
+              "type": "string"
+            },
+            {
+              "id": "e1e6cc2b-8079-40d4-971d-83d308b1db86",
+              "name": "target_record_type",
+              "value": "Outreach_Interaction",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "bdb38ba6-a0b6-4391-9523-f9edbf019470",
+      "name": "Set Outreach",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3936,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblsCJy7TisbBlN6B",
+          "mode": "list",
+          "cachedResultName": "Agent_Run_Logs",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tblsCJy7TisbBlN6B"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "approval_required": "={{ $('Code in JavaScript').item.json.approval_recommended }}",
+            "escalation_triggered": false,
+            "case_id": "={{ $('Signal-Events').item.json.fields.case_id }}",
+            "student_id": "={{ $('Signal-Events').item.json.fields.student_id }}",
+            "trigger_signal_id": "={{ [$('Signal-Events').item.json.id] }}",
+            "run_datetime": "2026-08-16T22:56:43",
+            "risk_level_assigned": "={{ $('Code in JavaScript').item.json.risk_level }}",
+            "approval_status": "={{ $json.approval_status }}",
+            "action_taken": "={{ $json.action_taken }}",
+            "decision_type": "={{ $json.approval_recommended ? \"Escalate for Approval\" : \"Autonomous Outreach\" }}",
+            "advisor_id": "={{ ($('Students').item.json.fields.advisor_id || \"\").trim() }}",
+            "decision_reason": "={{ $('Code in JavaScript').item.json.rationale }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "case_id",
+              "displayName": "case_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "student_id",
+              "displayName": "student_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "advisor_id",
+              "displayName": "advisor_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "trigger_signal_id",
+              "displayName": "trigger_signal_id",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "run_datetime",
+              "displayName": "run_datetime",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "decision_type",
+              "displayName": "decision_type",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "decision_reason",
+              "displayName": "decision_reason",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "risk_level_assigned",
+              "displayName": "risk_level_assigned",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Low",
+                  "value": "Low"
+                },
+                {
+                  "name": "Medium",
+                  "value": "Medium"
+                },
+                {
+                  "name": "High",
+                  "value": "High"
+                },
+                {
+                  "name": "Critical",
+                  "value": "Critical"
+                },
+                {
+                  "name": "Unknown",
+                  "value": "Unknown"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approval_required",
+              "displayName": "approval_required",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "approval_status",
+              "displayName": "approval_status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Not Needed",
+                  "value": "Not Needed"
+                },
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                },
+                {
+                  "name": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "name": "Rejected",
+                  "value": "Rejected"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "action_taken",
+              "displayName": "action_taken",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "escalation_triggered",
+              "displayName": "escalation_triggered",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "b491dca1-5a22-40f8-97e5-fe39bfd92600",
+      "name": "Create Agent Log Record",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        4384,
+        112
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "appjALJ7cyCzJn0yh",
+          "mode": "list",
+          "cachedResultName": "Student Persistence Support ",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbljk6yUqe1zM32C0",
+          "mode": "list",
+          "cachedResultName": "Signal_Events",
+          "cachedResultUrl": "https://airtable.com/appjALJ7cyCzJn0yh/tbljk6yUqe1zM32C0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Signal-Events').item.json.id }}",
+            "processing_status": "Processed",
+            "processed_at": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "processing_status",
+              "displayName": "processing_status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "New",
+                  "value": "New"
+                },
+                {
+                  "name": "Processed",
+                  "value": "Processed"
+                },
+                {
+                  "name": "Error",
+                  "value": "Error"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "week_number",
+              "displayName": "week_number",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "d106635d-8e1b-4e62-b1d0-0626abc6a826",
+      "name": "Update Signal Event Processed",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        4608,
+        224
+      ],
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "wOZzR8MwwxAzrw42",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab1b39ab-1ef0-4280-80a0-e5332ecd5a78",
+              "name": "behavior_context",
+              "value": "={{ JSON.stringify($json.fields) }}",
+              "type": "string"
+            },
+            {
+              "id": "b0ac5c21-df8a-4f67-8c63-cb913d51d79e",
+              "name": "behavior_state_record_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0a2b5a9d-d2f7-40c8-b223-c54d9c2988a4",
+      "name": "Set Behavior field",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2016,
+        16
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab1b39ab-1ef0-4280-80a0-e5332ecd5a78",
+              "name": "behavior_context",
+              "value": "={{ JSON.stringify($json.fields) }}",
+              "type": "string"
+            },
+            {
+              "id": "b0ac5c21-df8a-4f67-8c63-cb913d51d79e",
+              "name": "behavior_state_record_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "87b56e43-efad-4ca6-bda6-d7750fbee0a6",
+      "name": "Set Behavior Field 2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2016,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c0a730e2-a73c-4f94-b4f7-6d1de70c0287",
+              "name": "signal_context",
+              "value": "={{$json.signal_context || JSON.stringify($('Signal-Events').item.json.fields)}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "2747df2b-018a-4402-a7c6-6b14452b3311",
+      "name": "Set signal context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2464,
+        112
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Signal-Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signal-Events": {
+      "main": [
+        [
+          {
+            "node": "Set Signal Event Ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Signal Event Ids": {
+      "main": [
+        [
+          {
+            "node": "Students",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Students": {
+      "main": [
+        [
+          {
+            "node": "Set Student Ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Student Ids": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search-Behavior-State": {
+      "main": [
+        [
+          {
+            "node": "If-Present",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If-Present": {
+      "main": [
+        [
+          {
+            "node": "Set Behavior field",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Student Behavior State record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Set signal context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Student Behavior State record": {
+      "main": [
+        [
+          {
+            "node": "Set Behavior Field 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Signals": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Search-Behavior-State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resources": {
+      "main": [
+        [
+          {
+            "node": "AI Agent 1 Outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent 1 Outreach": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent 1 Outreach",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create Advisor Review Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Outreach Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Advisor Review Record": {
+      "main": [
+        [
+          {
+            "node": "Set Advisor Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Advisor Review": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Create Agent Log Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Outreach Record": {
+      "main": [
+        [
+          {
+            "node": "Set Outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Outreach": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create Agent Log Record": {
+      "main": [
+        [
+          {
+            "node": "Update Signal Event Processed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Signal Event Processed": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Behavior field": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Behavior Field 2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set signal context": {
+      "main": [
+        [
+          {
+            "node": "Resources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "staticData": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "ae83f2bd-b6ff-459d-9b76-4a61fab0337b",
+  "activeVersionId": null,
+  "versionCounter": 498,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "tags": [
+    {
+      "updatedAt": "2026-08-16T23:01:44.314Z",
+      "createdAt": "2026-08-16T23:01:44.314Z",
+      "id": "0RMoI9ldqTdjaqYo",
+      "name": "Agent1"
+    }
+  ],
+  "parentFolder": null,
+  "activeVersion": null,
+  "homeProject": {
+    "id": "nYfNVmA4wE7kQluW",
+    "type": "personal",
+    "name": "Manoj Kulkarni <manojk156@gmail.com>",
+    "icon": null
+  },
+  "sharedWithProjects": [],
+  "usedCredentials": [
+    {
+      "id": "TulczQNX8zDFhwen",
+      "name": "Anthropic account",
+      "type": "anthropicApi",
+      "currentUserHasAccess": true,
+      "homeProject": {
+        "id": "nYfNVmA4wE7kQluW",
+        "type": "personal",
+        "name": "Manoj Kulkarni <manojk156@gmail.com>",
+        "icon": null
+      },
+      "sharedWithProjects": []
+    },
+    {
+      "id": "wOZzR8MwwxAzrw42",
+      "name": "Airtable Personal Access Token account",
+      "type": "airtableTokenApi",
+      "currentUserHasAccess": true,
+      "homeProject": {
+        "id": "nYfNVmA4wE7kQluW",
+        "type": "personal",
+        "name": "Manoj Kulkarni <manojk156@gmail.com>",
+        "icon": null
+      },
+      "sharedWithProjects": []
+    }
+  ],
+  "scopes": [
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "checksum": "1e8a3e9b7f08273294c8b0c5e81c164cef5f17d5da2a79174cfdba25b1594c00"
+}
