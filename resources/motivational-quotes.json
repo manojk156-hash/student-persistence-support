@@ -1,0 +1,604 @@
+{
+  "quotes": [
+    {
+      "id": 1,
+      "quote": "Education is the most powerful weapon which you can use to change the world.",
+      "author": "Nelson Mandela",
+      "category": "power_of_education"
+    },
+    {
+      "id": 2,
+      "quote": "The capacity to learn is a gift; the ability to learn is a skill; the willingness to learn is a choice.",
+      "author": "Brian Herbert",
+      "category": "growth_mindset"
+    },
+    {
+      "id": 3,
+      "quote": "Education is not the filling of a pail, but the lighting of a fire.",
+      "author": "William Butler Yeats",
+      "category": "inspiration"
+    },
+    {
+      "id": 4,
+      "quote": "Your education is a dress rehearsal for a life that is yours to lead.",
+      "author": "Nora Ephron",
+      "category": "future_possibilities"
+    },
+    {
+      "id": 5,
+      "quote": "Knowledge is power, and power is what creates change.",
+      "author": "Unknown",
+      "category": "empowerment"
+    },
+    {
+      "id": 6,
+      "quote": "Education is the foundation upon which we build our future.",
+      "author": "Christine Gregoire",
+      "category": "foundation"
+    },
+    {
+      "id": 7,
+      "quote": "Learning never exhausts the mind.",
+      "author": "Leonardo da Vinci",
+      "category": "continuous_learning"
+    },
+    {
+      "id": 8,
+      "quote": "An investment in knowledge pays the best interest.",
+      "author": "Benjamin Franklin",
+      "category": "investment"
+    },
+    {
+      "id": 9,
+      "quote": "The beautiful thing about learning is that no one can take it away from you.",
+      "author": "B.B. King",
+      "category": "personal_possession"
+    },
+    {
+      "id": 10,
+      "quote": "Education is the passport to the future, for tomorrow belongs to those who prepare for it today.",
+      "author": "Malcolm X",
+      "category": "future_possibilities"
+    },
+    {
+      "id": 11,
+      "quote": "I have not failed. I've just found 10,000 ways that won't work.",
+      "author": "Thomas Edison",
+      "category": "persistence"
+    },
+    {
+      "id": 12,
+      "quote": "Success is not final, failure is not fatal; it is the courage to continue that counts.",
+      "author": "Winston Churchill",
+      "category": "resilience"
+    },
+    {
+      "id": 13,
+      "quote": "The only source of knowledge is experience.",
+      "author": "Albert Einstein",
+      "category": "learning"
+    },
+    {
+      "id": 14,
+      "quote": "Education is the most effective tool for development.",
+      "author": "Kofi Annan",
+      "category": "development"
+    },
+    {
+      "id": 15,
+      "quote": "Your mind is a muscle. You have to exercise it.",
+      "author": "Steve Buscemi",
+      "category": "growth_mindset"
+    },
+    {
+      "id": 16,
+      "quote": "Learning is not attained by chance, it must be sought for with ardor and attended to with diligence.",
+      "author": "Abigail Adams",
+      "category": "dedication"
+    },
+    {
+      "id": 17,
+      "quote": "The future depends on what you do today.",
+      "author": "Mahatma Gandhi",
+      "category": "action"
+    },
+    {
+      "id": 18,
+      "quote": "Knowledge is like a garden; if not cultivated, it cannot be harvested.",
+      "author": "Unknown",
+      "category": "cultivation"
+    },
+    {
+      "id": 19,
+      "quote": "Education breeds confidence. Confidence breeds hope. Hope breeds peace.",
+      "author": "Confucius",
+      "category": "empowerment"
+    },
+    {
+      "id": 20,
+      "quote": "A good education is a foundation for a better future.",
+      "author": "Elizabeth Warren",
+      "category": "foundation"
+    },
+    {
+      "id": 21,
+      "quote": "The more that you read, the more things you will know. The more that you learn, the more places you'll go.",
+      "author": "Dr. Seuss",
+      "category": "possibilities"
+    },
+    {
+      "id": 22,
+      "quote": "Learning is the beginning of wealth. Learning is the beginning of health.",
+      "author": "Unknown",
+      "category": "wellness"
+    },
+    {
+      "id": 23,
+      "quote": "You are never too old to set another goal or to dream a new dream.",
+      "author": "C.S. Lewis",
+      "category": "growth_mindset"
+    },
+    {
+      "id": 24,
+      "quote": "The expert in anything was once a beginner.",
+      "author": "Helen Hayes",
+      "category": "beginning"
+    },
+    {
+      "id": 25,
+      "quote": "Your education is preparing you for a future you cannot yet imagine.",
+      "author": "Unknown",
+      "category": "future_possibilities"
+    },
+    {
+      "id": 26,
+      "quote": "Learning is the only thing the mind never exhausts, never fears, and never regrets.",
+      "author": "Leonardo da Vinci",
+      "category": "continuous_learning"
+    },
+    {
+      "id": 27,
+      "quote": "Education opens doors that hard work alone cannot.",
+      "author": "Unknown",
+      "category": "opportunity"
+    },
+    {
+      "id": 28,
+      "quote": "The mind is not a vessel to be filled, but a fire to be kindled.",
+      "author": "Plutarch",
+      "category": "inspiration"
+    },
+    {
+      "id": 29,
+      "quote": "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+      "author": "Ralph Waldo Emerson",
+      "category": "inner_strength"
+    },
+    {
+      "id": 30,
+      "quote": "Every student can learn, just not on the same day or in the same way.",
+      "author": "George Evans",
+      "category": "personalized_learning"
+    },
+    {
+      "id": 31,
+      "quote": "Learning is not a destination; it's a journey.",
+      "author": "Unknown",
+      "category": "journey"
+    },
+    {
+      "id": 32,
+      "quote": "The only person you should try to be better than is the person you were yesterday.",
+      "author": "Unknown",
+      "category": "personal_growth"
+    },
+    {
+      "id": 33,
+      "quote": "Education is the silver bullet to a better life.",
+      "author": "Oprah Winfrey",
+      "category": "transformation"
+    },
+    {
+      "id": 34,
+      "quote": "Your limitation—it's only your imagination.",
+      "author": "Unknown",
+      "category": "possibilities"
+    },
+    {
+      "id": 35,
+      "quote": "Knowledge is the treasure, but practice is the key.",
+      "author": "Unknown",
+      "category": "application"
+    },
+    {
+      "id": 36,
+      "quote": "I am always doing that which I cannot do, in order that I may learn how to do it.",
+      "author": "Pablo Picasso",
+      "category": "growth_mindset"
+    },
+    {
+      "id": 37,
+      "quote": "Education is not preparation for life; education is life itself.",
+      "author": "John Dewey",
+      "category": "holistic"
+    },
+    {
+      "id": 38,
+      "quote": "The capacity to learn is a capacity to be free.",
+      "author": "Unknown",
+      "category": "empowerment"
+    },
+    {
+      "id": 39,
+      "quote": "You don't have to be great to start, but you have to start to be great.",
+      "author": "Zig Ziglar",
+      "category": "beginning"
+    },
+    {
+      "id": 40,
+      "quote": "Learning is the fuel for imagination and innovation.",
+      "author": "Unknown",
+      "category": "innovation"
+    },
+    {
+      "id": 41,
+      "quote": "The good news is that every day that passes you grow stronger and wiser.",
+      "author": "Unknown",
+      "category": "growth"
+    },
+    {
+      "id": 42,
+      "quote": "Education is the most democratic approach to personal transformation.",
+      "author": "Unknown",
+      "category": "transformation"
+    },
+    {
+      "id": 43,
+      "quote": "Your education is the foundation of your dreams.",
+      "author": "Unknown",
+      "category": "dreams"
+    },
+    {
+      "id": 44,
+      "quote": "Strive for progress, not perfection.",
+      "author": "Unknown",
+      "category": "progress"
+    },
+    {
+      "id": 45,
+      "quote": "Learning is the bridge between where you are and where you want to be.",
+      "author": "Unknown",
+      "category": "journey"
+    },
+    {
+      "id": 46,
+      "quote": "The greatest gift you can give yourself is the gift of education.",
+      "author": "Unknown",
+      "category": "self_gift"
+    },
+    {
+      "id": 47,
+      "quote": "Your mind can achieve what your mind believes.",
+      "author": "Unknown",
+      "category": "mindset"
+    },
+    {
+      "id": 48,
+      "quote": "Education is the key to unlocking your potential.",
+      "author": "Unknown",
+      "category": "potential"
+    },
+    {
+      "id": 49,
+      "quote": "Every challenge is an opportunity to learn and grow stronger.",
+      "author": "Unknown",
+      "category": "challenges"
+    },
+    {
+      "id": 50,
+      "quote": "You are capable of so much more than you realize.",
+      "author": "Unknown",
+      "category": "capability"
+    },
+    {
+      "id": 51,
+      "quote": "Learning is the compass that points us toward our greatest selves.",
+      "author": "Unknown",
+      "category": "direction"
+    },
+    {
+      "id": 52,
+      "quote": "Your education is an investment in yourself that no one can ever take away.",
+      "author": "Unknown",
+      "category": "investment"
+    },
+    {
+      "id": 53,
+      "quote": "The journey of a thousand miles begins with a single step of learning.",
+      "author": "Unknown",
+      "category": "journey"
+    },
+    {
+      "id": 54,
+      "quote": "Education is the antidote to poverty, violence, and despair.",
+      "author": "Unknown",
+      "category": "transformation"
+    },
+    {
+      "id": 55,
+      "quote": "Your potential is endless; your education helps you realize it.",
+      "author": "Unknown",
+      "category": "potential"
+    },
+    {
+      "id": 56,
+      "quote": "Today's education is tomorrow's opportunity.",
+      "author": "Unknown",
+      "category": "future_possibilities"
+    },
+    {
+      "id": 57,
+      "quote": "Learning is not about getting the right answers; it's about asking better questions.",
+      "author": "Unknown",
+      "category": "critical_thinking"
+    },
+    {
+      "id": 58,
+      "quote": "You are stronger than you know and smarter than you think.",
+      "author": "Unknown",
+      "category": "capability"
+    },
+    {
+      "id": 59,
+      "quote": "Education is the path to becoming the best version of yourself.",
+      "author": "Unknown",
+      "category": "self_improvement"
+    },
+    {
+      "id": 60,
+      "quote": "Your growth is our greatest reward.",
+      "author": "Unknown",
+      "category": "growth"
+    },
+    {
+      "id": 61,
+      "quote": "Learning today shapes your tomorrow.",
+      "author": "Unknown",
+      "category": "future_possibilities"
+    },
+    {
+      "id": 62,
+      "quote": "Every lesson learned is a step toward your dreams.",
+      "author": "Unknown",
+      "category": "dreams"
+    },
+    {
+      "id": 63,
+      "quote": "Your persistence in learning will set you apart.",
+      "author": "Unknown",
+      "category": "persistence"
+    },
+    {
+      "id": 64,
+      "quote": "Education is the greatest equalizer of our time.",
+      "author": "Unknown",
+      "category": "equality"
+    },
+    {
+      "id": 65,
+      "quote": "You have the power to write your own success story through learning.",
+      "author": "Unknown",
+      "category": "empowerment"
+    },
+    {
+      "id": 66,
+      "quote": "Your education is a gift you give to yourself and your future.",
+      "author": "Unknown",
+      "category": "self_gift"
+    },
+    {
+      "id": 67,
+      "quote": "Learning is the bridge between where you are and where you want to be.",
+      "author": "Unknown",
+      "category": "journey"
+    },
+    {
+      "id": 68,
+      "quote": "Every setback is a setup for a comeback through learning.",
+      "author": "Unknown",
+      "category": "resilience"
+    },
+    {
+      "id": 69,
+      "quote": "Your dedication to learning will inspire others to do the same.",
+      "author": "Unknown",
+      "category": "inspiration"
+    },
+    {
+      "id": 70,
+      "quote": "Education is not a luxury; it's a necessity for your success.",
+      "author": "Unknown",
+      "category": "necessity"
+    },
+    {
+      "id": 71,
+      "quote": "The world needs what you have to offer—education helps you offer it.",
+      "author": "Unknown",
+      "category": "contribution"
+    },
+    {
+      "id": 72,
+      "quote": "Your potential knows no bounds when you commit to learning.",
+      "author": "Unknown",
+      "category": "potential"
+    },
+    {
+      "id": 73,
+      "quote": "Learning is the seed of success; your effort is the soil.",
+      "author": "Unknown",
+      "category": "growth"
+    },
+    {
+      "id": 74,
+      "quote": "You are writing your own story—let education be your pen.",
+      "author": "Unknown",
+      "category": "agency"
+    },
+    {
+      "id": 75,
+      "quote": "Every day of learning is a day of becoming who you're meant to be.",
+      "author": "Unknown",
+      "category": "purpose"
+    },
+    {
+      "id": 76,
+      "quote": "Your education is the legacy you leave for yourself.",
+      "author": "Unknown",
+      "category": "legacy"
+    },
+    {
+      "id": 77,
+      "quote": "Learning with purpose creates powerful change.",
+      "author": "Unknown",
+      "category": "purpose"
+    },
+    {
+      "id": 78,
+      "quote": "You deserve an education that opens doors to your dreams.",
+      "author": "Unknown",
+      "category": "opportunity"
+    },
+    {
+      "id": 79,
+      "quote": "Your effort today is your breakthrough tomorrow.",
+      "author": "Unknown",
+      "category": "action"
+    },
+    {
+      "id": 80,
+      "quote": "Education is the tool that builds bridges to better opportunities.",
+      "author": "Unknown",
+      "category": "opportunity"
+    },
+    {
+      "id": 81,
+      "quote": "Learning is not a burden; it's a superpower.",
+      "author": "Unknown",
+      "category": "empowerment"
+    },
+    {
+      "id": 82,
+      "quote": "Your commitment to learning today shapes your choices tomorrow.",
+      "author": "Unknown",
+      "category": "commitment"
+    },
+    {
+      "id": 83,
+      "quote": "Great leaders are great learners.",
+      "author": "Unknown",
+      "category": "leadership"
+    },
+    {
+      "id": 84,
+      "quote": "You have more power than you know—education reveals it.",
+      "author": "Unknown",
+      "category": "empowerment"
+    },
+    {
+      "id": 85,
+      "quote": "Every challenge you overcome through learning makes you stronger.",
+      "author": "Unknown",
+      "category": "resilience"
+    },
+    {
+      "id": 86,
+      "quote": "Your education is your armor against the difficulties of life.",
+      "author": "Unknown",
+      "category": "resilience"
+    },
+    {
+      "id": 87,
+      "quote": "Learning is the secret ingredient in every success story.",
+      "author": "Unknown",
+      "category": "success"
+    },
+    {
+      "id": 88,
+      "quote": "You have unlimited potential—education helps you reach it.",
+      "author": "Unknown",
+      "category": "potential"
+    },
+    {
+      "id": 89,
+      "quote": "Your future self will thank you for your commitment to learning today.",
+      "author": "Unknown",
+      "category": "future_possibilities"
+    },
+    {
+      "id": 90,
+      "quote": "Education is the currency of the 21st century.",
+      "author": "Unknown",
+      "category": "value"
+    },
+    {
+      "id": 91,
+      "quote": "You are not just learning for grades; you're learning for life.",
+      "author": "Unknown",
+      "category": "holistic"
+    },
+    {
+      "id": 92,
+      "quote": "Your journey through education is a journey toward excellence.",
+      "author": "Unknown",
+      "category": "excellence"
+    },
+    {
+      "id": 93,
+      "quote": "Learning today is freedom tomorrow.",
+      "author": "Unknown",
+      "category": "freedom"
+    },
+    {
+      "id": 94,
+      "quote": "You have the ability to transform your life through education.",
+      "author": "Unknown",
+      "category": "transformation"
+    },
+    {
+      "id": 95,
+      "quote": "Your curiosity is a gift—nurture it through learning.",
+      "author": "Unknown",
+      "category": "curiosity"
+    },
+    {
+      "id": 96,
+      "quote": "Education is the soil; your dreams are the seeds.",
+      "author": "Unknown",
+      "category": "dreams"
+    },
+    {
+      "id": 97,
+      "quote": "You are capable of more than you can imagine—prove it through learning.",
+      "author": "Unknown",
+      "category": "possibility"
+    },
+    {
+      "id": 98,
+      "quote": "Your voice matters, and education helps you use it.",
+      "author": "Unknown",
+      "category": "agency"
+    },
+    {
+      "id": 99,
+      "quote": "Every lesson is a step forward, every setback is a lesson.",
+      "author": "Unknown",
+      "category": "growth_mindset"
+    },
+    {
+      "id": 100,
+      "quote": "You are unstoppable when you commit to your education.",
+      "author": "Unknown",
+      "category": "empowerment"
+    }
+  ]
+}
